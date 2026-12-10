@@ -1,0 +1,24 @@
+# Render blueprint: https://render.com/docs/blueprint-spec
+# New > Blueprint > pick this repo. Node version comes from .nvmrc.
+# NOTE (fork SubDL): EXTERNAL_URL is intentionally NOT set here.
+# The server auto-detects its own Render URL from the request headers,
+# so the manifest/subtitle URLs point to YOUR instance, not the upstream one.
+# SUBDL_API_KEY is set as sync:false so Render asks for it at deploy time:
+# paste your own SubDL key there (never commit it in the repo).
+services:
+  - type: web
+    name: stremio-dual-subtitles
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: SUBDL_API_KEY
+        sync: false
+      - key: UPSTASH_REDIS_REST_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false
+      - key: ANALYTICS_SECRET
+        sync: false
